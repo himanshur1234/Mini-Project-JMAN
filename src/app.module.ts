@@ -7,6 +7,7 @@ import { TicketsModule } from './tickets/tickets.module';
 import { MessagesModule } from './messages/messages.module';
 import { SlaModule } from './sla/sla.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ScheduleModule } from '@nestjs/schedule';
 @Module({
   imports: [AuthModule, UsersModule, TicketsModule, MessagesModule, SlaModule, TypeOrmModule.forRoot({
        type: 'postgres',
@@ -16,8 +17,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
       autoLoadEntities: true,
-      synchronize: true,
-    }),],
+      synchronize: true, 
+    }),
+  ScheduleModule.forRoot(),
+],
   controllers: [AppController],
   providers: [AppService],
 })
