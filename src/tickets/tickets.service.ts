@@ -5,7 +5,7 @@ import { Ticket } from './entities/ticket.entity';
 import { User } from '../users/entities/user.entity';
 import { TicketStatus } from '../common/enums/ticket-status.enum';
 import { Role } from '../common/enums/role.enum';
-
+import { ForbiddenException } from '@nestjs/common';
 @Injectable()
 export class TicketsService {
 
@@ -58,8 +58,8 @@ export class TicketsService {
 
     if (!ticket) throw new NotFoundException('Ticket not found');
 
-    if (ticket.assignedTo.id !== user.id) {
-      throw new Error('Not authorized');
+    if (!ticket.assignedTo || ticket.assignedTo.id !== user.id) {
+      throw new ForbiddenException('Not authorized');
     }
 
     ticket.status = status;

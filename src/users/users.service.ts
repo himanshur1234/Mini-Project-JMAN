@@ -21,8 +21,8 @@ export class UsersService {
   }
 
   findAgents() {
-    return this.userRepo.find({
-      where: { role: Role.IT_AGENT },
-    });
-  }
+  return this.userRepo.find({
+    where: { role: Role.IT_AGENT, isAvailable: true },
+  });
+}
 }

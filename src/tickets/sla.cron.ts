@@ -14,7 +14,7 @@ export class SlaCronService {
   ) {}
 
   // Runs every 1 minute
-  @Cron('*/60 * * * * *')
+  @Cron('0 * * * * *') // every minute
   async handleSlaBreach() {
 
     const now = new Date();

@@ -47,4 +47,25 @@ export class MessagesService {
 
     return this.messageRepo.save(message);
   }
+
+  async getMessages(ticketId: number, user: User) {
+  const ticket = await this.ticketRepo.findOne({
+    where: { id: ticketId },
+    relations: ['createdBy', 'assignedTo'],
+  });
+
+  if (!ticket) throw new NotFoundException();
+
+  if (
+    ticket.createdBy.id !== user.id &&
+    ticket.assignedTo?.id !== user.id
+  ) {
+    throw new ForbiddenException();
+  }
+
+  return this.messageRepo.find({
+    where: { ticket: { id: ticketId } },
+    order: { createdAt: 'ASC' },
+  });
+}
 }

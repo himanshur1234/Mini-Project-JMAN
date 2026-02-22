@@ -1,5 +1,8 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 import { Role } from '../../common/enums/role.enum';
+import { OneToMany } from 'typeorm';
+import { Message } from 'src/messages/entities/message.entity';
+import { Ticket } from 'src/tickets/entities/ticket.entity';
 
 @Entity('users')
 export class User {
@@ -13,9 +16,9 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
+ @Column({ select: false })
   password: string;
-
+  
   @Column({
     type: 'enum',
     enum: Role,
@@ -23,6 +26,14 @@ export class User {
   })
   role: Role;
 
+  @OneToMany(() => Message, (message) => message.sender)
+  messages: Message[];
+
+  @OneToMany(() => Ticket, (ticket) => ticket.createdBy)
+  createdTickets: Ticket[];
+
+  @OneToMany(() => Ticket, (ticket) => ticket.assignedTo)
+  assignedTickets: Ticket[];
   @Column({ default: true })
   isAvailable: boolean;
 

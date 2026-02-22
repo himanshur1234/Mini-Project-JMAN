@@ -5,22 +5,23 @@ import {
   ManyToOne,
   CreateDateColumn,
 } from 'typeorm';
-import { User } from '../../users/entities/user.entity';
-import { Ticket } from '../../tickets/entities/ticket.entity';
+import { User } from 'src/users/entities/user.entity';
+import { Ticket } from 'src/tickets/entities/ticket.entity';
 
 @Entity()
 export class Message {
-
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column('text')
   content: string;
 
-  @ManyToOne(() => User)
+  @ManyToOne(() => User, (user) => user.messages, { eager: true })
   sender: User;
 
-  @ManyToOne(() => Ticket)
+  @ManyToOne(() => Ticket, (ticket) => ticket.messages, {
+    onDelete: 'CASCADE',
+  })
   ticket: Ticket;
 
   @CreateDateColumn()

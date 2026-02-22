@@ -7,9 +7,12 @@ import {
 } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
 import { TicketStatus } from '../../common/enums/ticket-status.enum';
-
+import { OneToMany } from 'typeorm';
+import { Message } from 'src/messages/entities/message.entity';
 @Entity()
 export class Ticket {
+  @OneToMany(() => Message, (message) => message.ticket)
+messages: Message[];
 
   @PrimaryGeneratedColumn()
   id: number;
@@ -27,11 +30,14 @@ export class Ticket {
   })
   status: TicketStatus;
 
-  @ManyToOne(() => User)
-  createdBy: User;  // employee
+  @ManyToOne(() => User, (user) => user.createdTickets, { eager: true })
+  createdBy: User;
 
-  @ManyToOne(() => User, { nullable: true })
-  assignedTo: User; // IT agent
+  @ManyToOne(() => User, (user) => user.assignedTickets, {
+  nullable: true,
+  eager: true,
+   })
+    assignedTo: User;
 
   @Column({ type: 'timestamp', nullable: true })
   slaDeadline: Date;

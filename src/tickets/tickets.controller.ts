@@ -13,7 +13,8 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
 import { Role } from '../common/enums/role.enum';
 import { TicketStatus } from '../common/enums/ticket-status.enum';
-
+import { ParseIntPipe } from '@nestjs/common';
+import { CreateTicketDto } from './dto/create-ticket.entity';
 @Controller('tickets')
 export class TicketsController {
 
@@ -23,7 +24,7 @@ export class TicketsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.EMPLOYEE)
   @Post()
-  create(@Body() dto, @Request() req) {
+  create( @Body() dto: CreateTicketDto, @Request() req, ){
     return this.ticketsService.createTicket(dto, req.user);
   }
 
@@ -32,7 +33,7 @@ export class TicketsController {
   @Roles(Role.IT_AGENT)
   @Patch(':id/status')
   updateStatus(
-    @Param('id') id: number,
+    @Param('id',ParseIntPipe) id: number,
     @Body('status') status: TicketStatus,
     @Request() req,
   ) {
